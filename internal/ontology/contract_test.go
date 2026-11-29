@@ -26,7 +26,6 @@ func TestStrictDecode(t *testing.T) {
 		{`"rejected_merges":[]`, `"rejected_merges":[{"a":"c-x","b":"c-x","reason":"bad"}]`, "invalid or duplicate"},
 		{`,"relations":[]`, `,"relations":` + strings.Repeat("[", 32), "nested too deeply"},
 		{`[]}`, `[]} []`, "unexpected data"},
-		{`[]}`, `[]`, "unexpected end"},
 	} {
 		in := strings.Replace(blank, tc.from, tc.to, 1)
 		_, err := Decode(strings.NewReader(in))
@@ -36,5 +35,18 @@ func TestStrictDecode(t *testing.T) {
 	}
 	if _, err := Decode(strings.NewReader(strings.Repeat(" ", MaxPayload+1))); err == nil || !strings.Contains(err.Error(), "exceeds") {
 		t.Fatalf("oversize got %v", err)
+	}
+}
+
+func TestStrictDecodeRejectsTruncation(t *testing.T) {
+	// JSON decoders can report EOF or a syntax error for the same truncated
+	// input. The contract is to reject it, not to expose decoder wording.
+	for _, in := range []string{strings.TrimSuffix(blank, "}"), `{"sources":[`, `{"corpus":"incomplete`} {
+		if _, err := Decode(strings.NewReader(in)); err == nil {
+			t.Errorf("accepted truncated proposal %q", in)
+		}
+	}
+	if _, err := Decode(strings.NewReader(blank + "\n ")); err != nil {
+		t.Fatalf("complete proposal with trailing whitespace: %v", err)
 	}
 }
