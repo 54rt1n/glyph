@@ -91,6 +91,11 @@ ask always works: BM25 keyword search is the floor. If an embedding model is
 configured (glyph model), semantic matches blend in — same command, better ranking.
 No model, no problem: results are keyword + tag matches only.
 
+## Ontology
+
+    glyph ontology              # browse authored topics and links
+    glyph ontology --tag TOPIC  # focus, then glyph show ID for evidence
+
 ## Rules of thumb
 
 - Etch freely and briefly; one idea per glyph.

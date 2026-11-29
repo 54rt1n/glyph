@@ -70,6 +70,7 @@ Add `--json` to any command (or set `GLYPH_FORMAT=json`) for machine-readable ou
 | `glyph related` | Rooted relationship traversal (`--depth`, `--direction both/out/in`) |
 | `glyph forget` | Delete a glyph (edges/tags/refs/vectors cascade) |
 | `glyph context` | Compact store count, all starred focus pins, and five additional recent pins (`--verbose` for inventory) |
+| `glyph ontology` | Browse authored topics or the optional concept index |
 | `glyph skill` | Print the agent usage skill (drop into your agent's skill system) |
 | `glyph model` | Select/download the embedding model |
 
@@ -88,9 +89,27 @@ Summaries and bodies are both indexed. New and amended glyphs are embedded autom
 its ranking via reciprocal rank fusion. Remove the model at any time — everything
 degrades cleanly back to keyword search.
 
+## Ontology reports
+
+```bash
+glyph ontology                      # authored tag directory, previews, and links
+glyph ontology --tag memory         # full summaries and directed connections
+glyph ontology --all-tags           # include batch and status labels
+glyph ontology --untagged           # browse glyphs without tags
+glyph ontology show g-a1b2          # authored summary and link evidence
+glyph ontology --view concepts      # optional derived/imported index
+glyph ontology articles             # topics from registered articles
+```
+
+Authored reports read the current store without compiling or calling a model.
+Use `--limit` and `--offset` to page topics or focused glyphs, `--connections`
+to bound link previews, and `--json` for full structured evidence.
+Article-only workspaces still open their article report by default.
+See [ontology usage and import workflow](docs/ontology.md).
+
 ## Design in one breath
 
-CLI is the product · twelve commands · embedded versioned migrations · SQLite + WAL, safe for concurrent agents ·
+CLI is the product · embedded versioned migrations · SQLite + WAL, safe for concurrent agents ·
 write fat, disclose thin (facets: `pin → card → body → neighborhood`) · tags classify,
 refs cite, links connect · summaries scan, stars focus · time is implicit on write, a filter on read · no daemon,
 no Cypher, no MCP required.

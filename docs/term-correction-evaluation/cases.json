@@ -1,0 +1,19 @@
+{
+  "files": [
+    {"path":"minecraft-swarm-bureaucracy-lessons.md","reason":"Short applied coordination article with an explicit measurement table and exclusions on what the experiment establishes.","terms":[
+        {"term":"delivery reliability","line":25,"variants":[]},{"term":"mission progress","line":25,"variants":[]},
+        {"term":"verified throughput","line":43,"variants":[]},{"term":"coordination burden","line":44,"variants":[]}]},
+    {"path":"multi-agent-learning/history-and-frontier.md","reason":"Long technical reading index; domain terms distinct from list and author/citation labels.","terms":[
+        {"term":"multi-agent learning","line":1,"variants":["multiagent learning"]},{"term":"credit assignment","line":98,"variants":[]},
+        {"term":"nonstationarity","line":78,"variants":["non-stationarity"]},{"term":"centralized training","line":196,"variants":[]}]},
+    {"path":"R4-ai-mind-agent-knowledge-search.md","reason":"Retrieval comparison with compound terminology and a table stating capabilities and exclusions.","terms":[
+        {"term":"document retrieval","line":1,"variants":[]},{"term":"lexical candidates","line":12,"variants":["lexical candidate"]},
+        {"term":"reranking","line":94,"variants":[]},{"term":"body text","line":13,"variants":[]}]}
+  ],
+  "qualified_tables":[
+    {"path":"minecraft-swarm-bureaucracy-lessons.md","query":"coordination burden","header_line":41,"row_line":44,"column":2,"header":"Operational definition","cell_contains":"mark missing telemetry explicitly"},
+    {"path":"R4-ai-mind-agent-knowledge-search.md","query":"agent knowledge","header_line":10,"row_line":13,"column":2,"header":"What actually enters the inspected retrieval path","cell_contains":"not body text"},
+    {"path":"R4-ai-mind-agent-knowledge-search.md","query":"agent knowledge","header_line":10,"row_line":13,"column":5,"header":"Principal qualification","cell_contains":"do not establish service-search coverage"}
+  ],
+  "negative_heading":{"path":"multi-agent-learning/history-and-frontier.md","line":196,"term":"centralized training","contrasted":"centralized execution","must_not_emit_is_a":true}
+}

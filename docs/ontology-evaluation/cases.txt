@@ -1,0 +1,25 @@
+# split | research filename | central term exactly as a normalized surface label | source line
+development|causal-explanation-and-intervention.md|intervention|43
+development|causal-explanation-and-intervention.md|counterfactuals|7
+development|causal-explanation-and-intervention.md|back-door adjustment|81
+development|causal-explanation-and-intervention.md|interference|171
+development|R3-text-search-tooling.md|lexical retrieval|47
+development|R3-text-search-tooling.md|tokenization|118
+development|R5-search-acquisition-tools.md|ripgrep|28
+development|R5-search-acquisition-tools.md|OCRmyPDF|58
+development|R5-search-acquisition-tools.md|pdf extraction|1
+development|R6-search-acquisition-libraries.md|PDF extraction|1
+development|R6-search-acquisition-libraries.md|pypdf|50
+development|R6-search-acquisition-libraries.md|OCR|46
+development|shared-representations.md|shared representations|1
+development|shared-representations.md|distributed knowledge|103
+development|shared-representations.md|representation|20
+development|collective-knowledge.md|collective knowledge|1
+development|collective-knowledge.md|coordination|19
+development|collective-knowledge.md|lineage|153
+heldout|incentives-and-informative-reports.md|proper score|65
+heldout|incentives-and-informative-reports.md|payoff|109
+heldout|incentives-and-informative-reports.md|measurement|137
+heldout|collective-choice-and-rules.md|aggregation rule|88
+heldout|collective-choice-and-rules.md|majority|62
+heldout|collective-choice-and-rules.md|agenda|180

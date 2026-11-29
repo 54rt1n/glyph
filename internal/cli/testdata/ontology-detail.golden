@@ -1,0 +1,29 @@
+Mémoire  c-mid [inferred]
+  Une définition ancrée dans une source, sans garantir la vérité. Une définition ancrée dans une
+  source, sans garantir la vérité. Une définition ancrée dans une source, sans garantir la
+  vérité. Une définition ancrée dans une source, sans garantir la vérité.
+  Scope: Connaissances persistantes
+  Aliases: lookup, mémo
+
+CONNECTIONS (2)
+  IN  <--related-to-- c-z Aperçu [asserted]
+    evidence: g-b [current]
+  OUT --depends-on--> c-a Zugriff [inferred]
+    evidence: g-a [current]
+    evidence: g-b [current]
+    evidence: 1-2 of 3; see glyph ontology export
+
+SOURCES (1-2 of 3)
+  g-a [current]  Résumé 超長い 超長い 超長い 超長い 超長い 超長い 超長い 超長い 超長い 超長い 超長い
+    超長い 超長い 超長い 超長い 超長い 超長い 超長い 超長い 超長い 超長い 超長い [31m
+  g-b [current]  Résumé 超長い 超長い 超長い 超長い 超長い 超長い 超長い 超長い 超長い 超長い 超長い
+    超長い 超長い 超長い 超長い 超長い 超長い 超長い 超長い 超長い 超長い 超長い [31m
+
+AMBIGUITIES (1)
+  "lookup" -> c-mid | c-a (2 meanings)
+
+REJECTED MERGES (none)
+
+rev 2 | current | 3/3 sources processed | 0 unprocessed, 0 changed, 0 deleted
+Read: glyph show g-a
+More: glyph ontology show c-mid --limit 2 --offset 2

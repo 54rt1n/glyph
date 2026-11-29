@@ -1,0 +1,16 @@
+o--o  ONTOLOGY
+
+CONCEPTS (1-2 of 3)
+  c-z  Aperçu [Résumé]  1 mapped source
+  c-mid  Mémoire [Connaissances persistantes]  3 mapped sources
+
+CONNECTIONS (2)
+  c-z --related-to--> c-mid [asserted] (Aperçu > Mémoire)
+  c-mid --depends-on--> c-a [inferred] (Mémoire > Zugriff)
+
+AMBIGUITIES (1)
+  "lookup" -> c-mid | c-a (2 meanings)
+
+rev 2 | current | 3/3 sources processed | 0 unprocessed, 0 changed, 0 deleted
+Next: glyph ontology show c-z
+More: glyph ontology --view concepts --limit 2 --offset 2

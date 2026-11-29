@@ -12,7 +12,7 @@ import (
 	"github.com/pressly/goose/v3"
 )
 
-const schemaVersion int64 = 2
+const schemaVersion int64 = 5
 
 // migrationFiles are compiled into the CLI so a Glyph store never depends on
 // migration files being installed beside the executable.

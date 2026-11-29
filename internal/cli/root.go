@@ -1,4 +1,4 @@
-// Package cli wires the twelve glyph commands.
+// Package cli wires the glyph commands.
 package cli
 
 import (
@@ -12,6 +12,7 @@ import (
 
 	"github.com/54rt1n/glyph/internal/config"
 	"github.com/54rt1n/glyph/internal/embed"
+	"github.com/54rt1n/glyph/internal/ontology"
 	"github.com/54rt1n/glyph/internal/store"
 	"github.com/54rt1n/glyph/internal/types"
 )
@@ -19,7 +20,7 @@ import (
 var jsonFlag bool
 
 // Version is the glyph release version.
-const Version = "1.2.0"
+const Version = "1.3.0"
 
 var rootCmd = &cobra.Command{
 	Use:           "glyph",
@@ -32,7 +33,16 @@ var rootCmd = &cobra.Command{
 
 // Execute runs the CLI and returns a process exit code.
 func Execute() int {
-	if err := rootCmd.Execute(); err != nil {
+	if cmd, err := rootCmd.ExecuteC(); err != nil {
+		if isOntologyCommand(cmd, os.Args[1:]) {
+			code, msg := ontologyError(err)
+			if ontologyErrorJSON(os.Args[1:]) {
+				_ = emitJSON(map[string]any{"status": "error", "error": map[string]string{"code": code, "message": msg}})
+			} else {
+				fmt.Fprintln(os.Stderr, "glyph:", ontology.SafeText(msg))
+			}
+			return 1
+		}
 		fmt.Fprintln(os.Stderr, "glyph:", err)
 		return 1
 	}
@@ -42,7 +52,7 @@ func Execute() int {
 func init() {
 	rootCmd.PersistentFlags().BoolVar(&jsonFlag, "json", false, "emit JSON (also GLYPH_FORMAT=json)")
 	rootCmd.AddCommand(initCmd, etchCmd, amendCmd, askCmd, showCmd, listCmd,
-		linkCmd, relatedCmd, forgetCmd, contextCmd, skillCmd, modelCmd)
+		linkCmd, relatedCmd, forgetCmd, contextCmd, skillCmd, modelCmd, newOntologyCommand())
 }
 
 func jsonOut() bool { return config.JSONOutput(jsonFlag) }

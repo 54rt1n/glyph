@@ -1,0 +1,32 @@
+WARNING: ontology sources changed; report reflects the last compilation.
+Mémoire  c-mid [inferred]
+  Une définition ancrée dans une source, sans garantir la vérité. Une définition ancrée dans une
+  source, sans garantir la vérité. Une définition ancrée dans une source, sans garantir la
+  vérité. Une définition ancrée dans une source, sans garantir la vérité.
+  Scope: Connaissances persistantes
+  Aliases: lookup, mémo
+
+CONNECTIONS (2)
+  IN  <--related-to-- c-z Aperçu [asserted]
+    evidence: g-b [current]
+  OUT --depends-on--> c-a Zugriff [inferred]
+    evidence: g-a [changed]
+    evidence: g-b [current]
+    evidence: g-z [deleted]
+
+SOURCES (3)
+  g-a [changed]  current summary: Résumé 超長い 超長い 超長い 超長い 超長い 超長い 超長い 超長い
+    超長い 超長い 超長い 超長い 超長い 超長い 超長い 超長い 超長い 超長い 超長い 超長い
+    超長い 超長い [31m
+  g-b [current]  Résumé 超長い 超長い 超長い 超長い 超長い 超長い 超長い 超長い 超長い 超長い 超長い
+    超長い 超長い 超長い 超長い 超長い 超長い 超長い 超長い 超長い 超長い 超長い [31m
+  g-z [deleted]
+
+AMBIGUITIES (1)
+  "lookup" -> c-mid | c-a (2 meanings)
+
+REJECTED MERGES (none)
+
+rev 2 | stale | 1/3 sources processed | 1 unprocessed, 1 changed, 1 deleted
+Refresh workflow: glyph skill
+Read: glyph show g-a
